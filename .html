@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إمبراطورية الدحيحة | تأسيس الإمبراطور حامد 👑</title>
+    <meta name="description" content="إمبراطورية الدحيحة - نظام مذاكرة تفاعلي بالصوت والـ XP، تأسيس حامد.">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { 
+            --main-blue: #00d2ff; --neon-green: #00ff88; 
+            --neon-red: #ff4757; --neon-gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+        body {
+            background: radial-gradient(circle at center, #001d3d 0%, #000814 100%);
+            color: #fff; font-family: 'Cairo', sans-serif;
+            margin: 0; min-height: 100vh; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .screen {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px; text-align: center;
+        }
+        .hidden { opacity: 0; pointer-events: none; transform: scale(0.9) translateY(30px); }
+
+        /* رادار الـ XP */
+        .xp-radar {
+            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+            background: var(--glass); padding: 10px 20px; border-radius: 25px;
+            border: 1px solid var(--main-blue); width: 280px; z-index: 100;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+        .progress-bg { background: rgba(255,255,255,0.1); height: 6px; border-radius: 10px; margin: 8px 0; overflow: hidden; }
+        .progress-fill { background: var(--main-blue); height: 100%; width: 0%; transition: 0.5s; box-shadow: 0 0 10px var(--main-blue); }
+        .next-rank-info { font-size: 0.75rem; color: var(--neon-gold); font-weight: bold; }
+
+        /* حقوق الملكية */
+        .footer-rights {
+            position: absolute; bottom: 15px; font-size: 0.8rem; color: rgba(255,255,255,0.4);
+            letter-spacing: 1px;
+        }
+        .footer-rights b { color: var(--main-blue); text-shadow: 0 0 5px var(--main-blue); }
+
+        .logo-wrapper {
+            width: 140px; height: 140px; border-radius: 50%;
+            background: var(--glass); border: 4px solid var(--main-blue);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 30px var(--main-blue); animation: pulseLogo 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        .master-button {
+            padding: 15px 50px; border: none; border-radius: 50px; cursor: pointer;
+            font-weight: 900; font-size: 1.3rem; transition: 0.4s;
+            background: var(--main-blue); color: #fff; box-shadow: 0 0 20px var(--main-blue);
+        }
+        .btn-running { background: var(--neon-green) !important; box-shadow: 0 0 30px var(--neon-green) !important; color: #000 !important; }
+        .btn-paused { background: var(--neon-red) !important; box-shadow: 0 0 30px var(--neon-red) !important; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px);
+            padding: 30px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.1);
+            width: 100%; max-width: 400px;
+        }
+
+        input, select {
+            width: 100%; padding: 12px; margin: 8px 0; border-radius: 12px;
+            border: 2px solid rgba(0, 210, 255, 0.2); background: rgba(0, 10, 25, 0.8);
+            color: #fff; font-family: 'Cairo'; outline: none;
+        }
+
+        .neon-timer { font-size: 5rem; font-weight: 900; text-shadow: 0 0 25px var(--main-blue); margin: 10px 0; }
+        #quoteText { font-size: 1.2rem; color: var(--main-blue); min-height: 70px; font-weight: bold; }
+
+        @keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    </style>
+</head>
+<body>
+
+    <div id="radar" class="xp-radar hidden">
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+            <span id="currentRankDisplay">مبتدئ ✨</span>
+            <span id="xpCountDisplay">0 XP</span>
+        </div>
+        <div class="progress-bg"><div id="progressFill" class="progress-fill"></div></div>
+        <div id="nextRankMsg" class="next-rank-info">فاضلك تكة وتبقى مجتهد!</div>
+    </div>
+
+    <div id="screen1" class="screen">
+        <div class="logo-wrapper">
+            <svg viewBox="0 0 100 100" style="width:70%;"><path d="M10 40 L50 15 L90 40 L50 65 Z" fill="#00d2ff" stroke="#fff" stroke-width="1"/><path d="M30 52 V75 H70 V52" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        </div>
+        <h1 style="font-size: 2.5rem; text-shadow: 0 0 20px var(--main-blue); margin: 0;">إمبراطورية الدحيحة</h1>
+        <p style="color: var(--main-blue); margin-bottom: 25px;">خـليـك دحـيـح 👑</p>
+        <button class="master-button" onclick="goToScreen(2)">ابدأ الرحلة 🚀</button>
+        <div class="footer-rights">تأسيس الإمبراطور <b>حـامـد</b></div>
+    </div>
+
+    <div id="screen2" class="screen hidden">
+        <div class="glass-card">
+            <h2 style="color: var(--main-blue);">سجل يا بطل ⚔️</h2>
+            <input type="text" id="uName" placeholder="اسمك إيه؟">
+            <input type="number" id="uAge" placeholder="عندك كام سنة؟">
+            <select id="uCity">
+                <option value="" disabled selected>من محافظة إيه؟</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>القليوبية</option><option>البحيرة</option><option>بورسعيد</option><option>السويس</option><option>المنيا</option><option>سوهاج</option><option>أسيوط</option>
+            </select>
+            <input type="text" id="uDream" placeholder="نفسك تطلع إيه؟">
+            <button class="master-button" style="width: 100%; margin-top: 10px;" onclick="validateAndGo()">تأكيد 🛡️</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen hidden">
+        <div class="glass-card" style="max-width: 550px;">
+            <div id="welcomeUser" style="color: var(--main-blue); font-weight: 700;"></div>
+            <div id="timerDisplay" class="neon-timer">02:00:00</div>
+            <button id="actionBtn" class="master-button" onclick="handleTimer()">ابدأ 🔥</button>
+            <p id="quoteText"></p>
+        </div>
+        <div class="footer-rights">بواسطة الإمبراطور <b>حـامـد</b></div>
+    </div>
+
+    <script>
+        let user = { name: "", dream: "", city: "", age: "" };
+        let timeLeft = 120 * 60, isRunning = false, timerInterval, quoteInterval, pauses = 0;
+        let totalXP = parseInt(localStorage.getItem('dahiihXP')) || 0;
+        let lastRank = "";
+
+        const sounds = {
+            cheer: new Audio('https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3'),
+            zaghrouta: new Audio('https://www.soundboard.com/handler/DownLoadTrack.ashx?cliptitle=Zaghrouta&filename=24/244342-9989808a-8f1b-4f91-881c-8a195509787e.mp3'),
+            levelUp: new Audio('https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3'),
+            beep: new Audio('https://assets.mixkit.co/active_storage/sfx/951/951-preview.mp3')
+        };
+
+        const ranks = [
+            { name: "مبتدئ ✨", min: 0, next: 1000 },
+            { name: "مجتهد 🔥", min: 1000, next: 5000 },
+            { name: "متفوق 🏆", min: 5000, next: 10000 },
+            { name: "دحيح 👑", min: 10000, next: 100000 }
+        ];
+
+        function updateXPDisplay() {
+            document.getElementById('xpCountDisplay').innerText = `${totalXP} XP`;
+            let current = ranks[0];
+            for (let i = ranks.length - 1; i >= 0; i--) {
+                if (totalXP >= ranks[i].min) { current = ranks[i]; break; }
+            }
+
+            document.getElementById('currentRankDisplay').innerText = current.name;
+            let progress = ((totalXP - current.min) / (current.next - current.min)) * 100;
+            document.getElementById('progressFill').style.width = Math.min(progress, 100) + "%";
+
+            let msg = current.name === "دحيح 👑" ? "أنت ملك الإمبراطورية! 👑" : `فاضلك ${current.next - totalXP} XP وتبقى ${ranks[ranks.indexOf(current) + 1].name}!`;
+            document.getElementById('nextRankMsg').innerText = msg;
+
+            if (current.name !== lastRank && lastRank !== "") {
+                if (current.name === "دحيح 👑") { sounds.zaghrouta.play(); confetti(); }
+                else sounds.levelUp.play();
+            }
+            lastRank = current.name;
+            localStorage.setItem('dahiihXP', totalXP);
+        }
+
+        function goToScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+            document.getElementById('screen' + num).classList.remove('hidden');
+            if(num === 3) document.getElementById('radar').classList.remove('hidden');
+        }
+
+        function validateAndGo() {
+            user.name = document.getElementById('uName').value;
+            user.dream = document.getElementById('uDream').value;
+            user.city = document.getElementById('uCity').value;
+            user.age = document.getElementById('uAge').value;
+            if(!user.name || !user.dream || !user.city || !user.age) return alert("املا البيانات يا حامد الصغير!");
+            document.getElementById('welcomeUser').innerText = `يا سيادة الـ ${user.dream} (${user.name})`;
+            updateXPDisplay();
+            goToScreen(3);
+            updateQuote();
+        }
+
+        function handleTimer() {
+            const btn = document.getElementById('actionBtn');
+            if(!isRunning) {
+                isRunning = true; btn.innerText = "بريك صياعة ☕"; btn.className = "master-button btn-running";
+                timerInterval = setInterval(updateTimer, 1000); quoteInterval = setInterval(updateQuote, 10000);
+            } else {
+                isRunning = false; pauses++; sounds.beep.play();
+                btn.innerText = "ارجع لحلمك ⚔️"; btn.className = "master-button btn-paused";
+                clearInterval(timerInterval); clearInterval(quoteInterval);
+                if(pauses > 2) document.getElementById('quoteText').innerText = "مخلاص يا بطل! كدة كتير.. هو إحنا جايين نصيف؟ 🏖️";
+            }
+        }
+
+        function updateTimer() {
+            if(timeLeft > 0) {
+                timeLeft--;
+                let h = Math.floor(timeLeft/3600), m = Math.floor((timeLeft%3600)/60), s = timeLeft%60;
+                document.getElementById('timerDisplay').innerText = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+                if(timeLeft % 60 === 0) { totalXP += 1; updateXPDisplay(); }
+            } else { finish(); }
+        }
+
+        function updateQuote() {
+            const q = ["المنهج بيعيط، صالحه!", "بلاش سرحان!", "الـ XP بينادي!", "تخيل شكلك وأنت ناجح!", "ارفع راسنا في المحافظة!"][Math.floor(Math.random()*5)];
+            const el = document.getElementById('quoteText');
+            el.style.opacity = 0;
+            setTimeout(() => { el.innerText = `يا ${user.dream}، ${q}`; el.style.opacity = 1; }, 400);
+        }
+
+        function finish() {
+            clearInterval(timerInterval); sounds.cheer.play();
+            confetti({ particleCount: 500, spread: 160 });
+            totalXP += 100; updateXPDisplay();
+            alert(`مبروك يا وحش ${user.city}! الساعتين خلصوا والحلم قرب!`);
+            location.reload();
+        }
+    </script>
+</body>
+</html>
